@@ -378,51 +378,58 @@
     }
 
     .slide {
-      padding: 50px 24px 60px;
+      padding: 40px 20px 50px;
       height: 100vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
     }
 
     .slide.active {
       display: flex;
     }
 
+    /* Cover slides keep centered */
+    .slide-cover {
+      justify-content: center;
+    }
+
     .nav-hint { display: none; }
-    .counter { bottom: 16px; right: 20px; font-size: 12px; }
+    .counter { bottom: 12px; right: 16px; font-size: 12px; }
 
-    h1 { font-size: 32px; margin-bottom: 16px; }
-    h2 { font-size: 26px; margin-bottom: 14px; }
-    h3 { font-size: 18px; margin-bottom: 10px; }
-    p, li { font-size: 16px; line-height: 1.7; }
+    h1 { font-size: 28px; margin-bottom: 12px; }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h3 { font-size: 16px; margin-bottom: 8px; }
+    p, li { font-size: 15px; line-height: 1.6; }
 
-    .slide-cover h1 { font-size: 36px; }
-    .slide-cover .subtitle { font-size: 18px; }
+    .slide-cover h1 { font-size: 32px; }
+    .slide-cover .subtitle { font-size: 16px; }
 
     /* Tags */
-    .tag { font-size: 13px; padding: 5px 12px; }
+    .tag { font-size: 12px; padding: 4px 10px; margin: 2px; }
+    .flow.tags-flow { flex-direction: row; flex-wrap: wrap; }
 
     /* Big numbers */
     .big-number-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin: 24px 0;
+      gap: 16px;
+      margin: 16px 0;
     }
 
-    .big-number-item .num { font-size: 48px; }
-    .big-number-item .label { font-size: 14px; }
+    .big-number-item .num { font-size: 40px; }
+    .big-number-item .label { font-size: 13px; margin-top: 4px; }
 
     /* Grid layouts */
     .two-col {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
     .three-col {
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
+      gap: 10px;
+      margin-top: 12px;
     }
     .three-col .card:last-child:nth-child(odd) {
       grid-column: 1 / -1;
@@ -430,77 +437,101 @@
 
     /* Cards */
     .card {
-      padding: 20px;
-      border-radius: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
     }
-    .card h4 { font-size: 18px; margin-bottom: 8px; }
-    .card p { font-size: 15px; line-height: 1.5; }
-    .card .emoji { font-size: 28px; margin-bottom: 10px; }
+    .card h4 { font-size: 15px; margin-bottom: 6px; }
+    .card p { font-size: 13px; line-height: 1.4; }
+    .card .emoji { font-size: 24px; margin-bottom: 8px; }
 
     /* Image grid */
     .image-grid {
       grid-template-columns: 1fr 1fr !important;
-      gap: 10px;
+      gap: 8px;
+    }
+    .image-grid img {
+      border-radius: 8px;
     }
 
-    /* Flow steps */
+    /* Flow steps - hide arrows on mobile, use compact vertical list */
     .flow {
       flex-direction: column;
       align-items: stretch;
-      gap: 8px;
-      margin: 20px 0;
+      gap: 6px;
+      margin: 16px 0;
     }
     .flow-step {
-      padding: 12px 16px;
-      font-size: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
       text-align: center;
+      border-radius: 8px;
     }
     .flow-arrow {
-      font-size: 20px;
-      text-align: center;
-      transform: rotate(90deg);
+      display: none;
     }
 
     /* Quote */
     .quote {
-      font-size: 18px;
-      padding-left: 20px;
-      margin: 20px 0;
+      font-size: 16px;
+      padding-left: 16px;
+      margin: 16px 0;
+      line-height: 1.5;
+      border-left-width: 3px;
     }
 
     /* Timeline */
-    .timeline-item { gap: 16px; padding: 10px 0; }
-    .timeline-dot { width: 12px; height: 12px; }
-    .timeline-item p { font-size: 15px !important; }
+    .timeline { margin: 12px 0; }
+    .timeline-item { gap: 12px; padding: 8px 0; }
+    .timeline-dot { width: 10px; height: 10px; margin-top: 4px; }
+    .timeline-item p { font-size: 14px !important; }
+    .timeline-item strong { font-size: 14px !important; }
 
     /* Table */
+    .vs-table { margin: 12px 0; }
     .vs-table th, .vs-table td {
-      padding: 10px 8px;
-      font-size: 13px;
+      padding: 8px 6px;
+      font-size: 12px;
     }
-    .vs-table th { font-size: 11px; }
+    .vs-table th { font-size: 10px; letter-spacing: 0.5px; }
 
     /* CTA */
     .cta-box {
-      padding: 24px 20px;
-      margin-top: 20px;
+      padding: 20px 16px;
+      margin-top: 16px;
       max-width: 100% !important;
+      border-radius: 14px;
     }
-    .cta-box h3 { font-size: 22px; }
-    .cta-box p { font-size: 16px; }
+    .cta-box h3 { font-size: 20px; margin-bottom: 10px; }
+    .cta-box p { font-size: 15px; }
 
     /* List bullets */
-    ul li { padding-left: 22px; padding-top: 8px; padding-bottom: 8px; }
-    ul li::before { width: 8px; height: 8px; top: 16px; }
+    ul li { padding-left: 20px; padding-top: 6px; padding-bottom: 6px; }
+    ul li::before { width: 7px; height: 7px; top: 14px; }
+
+    /* Inline style overrides for specific slides */
+    [style*="margin-top: 30px"] { margin-top: 16px !important; }
+    [style*="margin-top: 24px"] { margin-top: 12px !important; }
+    [style*="font-size:20px"] { font-size: 14px !important; }
   }
 
   @media (max-width: 380px) {
-    .slide { padding: 40px 16px 50px; }
-    h1 { font-size: 26px; }
-    h2 { font-size: 22px; }
-    .slide-cover h1 { font-size: 28px; }
-    .big-number-item .num { font-size: 36px; }
-    .vs-table th, .vs-table td { font-size: 12px; padding: 8px 6px; }
+    .slide { padding: 36px 14px 44px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 14px; }
+    p, li { font-size: 13px; }
+    .slide-cover h1 { font-size: 26px; }
+    .slide-cover .subtitle { font-size: 14px; }
+    .big-number-item .num { font-size: 32px; }
+    .big-number-item .label { font-size: 12px; }
+    .vs-table th, .vs-table td { font-size: 11px; padding: 6px 4px; }
+    .card { padding: 12px; }
+    .card h4 { font-size: 14px; }
+    .card p { font-size: 12px; }
+    .flow-step { font-size: 13px; padding: 8px 12px; }
+    .quote { font-size: 14px; }
+    .cta-box h3 { font-size: 18px; }
+    .cta-box p { font-size: 13px; }
   }
 </style>
 </head>
